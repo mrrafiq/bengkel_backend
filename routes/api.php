@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\RoleController;
 use App\Http\Controllers\User\PermissionController;
+use App\Http\Controllers\GoodsAndCategories\CategoryController;
 
 Route::prefix('auth')->group(function(){
     Route::post('/register', [UserController::class, 'register']);
@@ -55,6 +56,16 @@ Route::middleware('auth:sanctum')->group(function(){
 
             // Assign permission to role
             Route::post('/sync-roles', 'syncRoles')->middleware('permission:add_role');
+        });
+    });
+
+    Route::controller(CategoryController::class)->group(function (){
+        Route::prefix('category')->group(function (){
+            Route::get('/', 'index')->middleware('permission:read_category');
+            Route::get('/read', 'read')->middleware('permission:read_category');
+            Route::post('/add', 'add')->middleware('permission:add_category');
+            Route::put('/edit', 'edit')->middleware('permission:edit_category');
+            Route::delete('/delete', 'delete')->middleware('permission:delete_category');
         });
     });
 });
