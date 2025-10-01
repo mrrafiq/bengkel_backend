@@ -6,6 +6,7 @@ use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\RoleController;
 use App\Http\Controllers\User\PermissionController;
 use App\Http\Controllers\GoodsAndCategories\CategoryController;
+use App\Http\Controllers\GoodsAndCategories\GoodsController;
 
 Route::prefix('auth')->group(function(){
     Route::post('/register', [UserController::class, 'register']);
@@ -66,6 +67,16 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/add', 'add')->middleware('permission:add_category');
             Route::put('/edit', 'edit')->middleware('permission:edit_category');
             Route::delete('/delete', 'delete')->middleware('permission:delete_category');
+        });
+    });
+
+    Route::controller(GoodsController::class)->group(function (){
+        Route::prefix('goods')->group(function (){
+            Route::get('/', 'index')->middleware('permission:read_goods');
+            Route::get('/read', 'read')->middleware('permission:read_goods');
+            Route::post('/add', 'add')->middleware('permission:add_goods');
+            Route::put('/edit', 'edit')->middleware('permission:edit_goods');
+            Route::delete('/delete', 'delete')->middleware('permission:delete_goods');
         });
     });
 });

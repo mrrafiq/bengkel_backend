@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Goods extends Model
 {
@@ -21,8 +22,8 @@ class Goods extends Model
     ];
 
     // relations to categories if needed
-    public function category()
+    public function category(): HasOne
     {
-        return $this->belongsTo(Category::class, 'category', 'name');
+        return $this->hasOne(Category::class, 'id', 'category_id');
     }
 }

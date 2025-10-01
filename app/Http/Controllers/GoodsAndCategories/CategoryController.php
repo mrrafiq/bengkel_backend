@@ -55,7 +55,7 @@ class CategoryController extends Controller
         try {
             // validate request
             $request->validate([
-                'name' => 'required|string|unique:categories,name',
+                'name' => 'required|string',
                 'description' => 'nullable|string'
             ]);
 
