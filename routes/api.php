@@ -9,8 +9,8 @@ use App\Http\Controllers\GoodsAndCategories\CategoryController;
 use App\Http\Controllers\GoodsAndCategories\GoodsController;
 
 Route::prefix('auth')->group(function(){
-    Route::post('/register', [UserController::class, 'register']);
-    Route::post('/login', [UserController::class, 'login']);
+    Route::post('/register', [UserController::class, 'register'])->name('register');
+    Route::post('/login', [UserController::class, 'login'])->name('login');
 });
 
 // Route with middleware AUTH

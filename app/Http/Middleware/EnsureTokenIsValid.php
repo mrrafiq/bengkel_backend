@@ -17,10 +17,10 @@ class EnsureTokenIsValid
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // if ($request->input('token') !== 'client_token' || $request->input('token') !== 'dashboard_token') {
-        //     return ApiResponse::unauthorized();
-        // }
+        if ($request->input('token') !== 'client_token' || $request->input('token') !== 'dashboard_token') {
+            return ApiResponse::unauthorized();
+        }
  
-        // return $next($request);
+        return $next($request);
     }
 }

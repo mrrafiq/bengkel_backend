@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Goods;
 use App\Helpers\ApiResponse;
+use Illuminate\Support\Facades\Storage;
 
 class GoodsController extends Controller
 {
@@ -35,7 +36,7 @@ class GoodsController extends Controller
                 'price' => 'required|numeric',
                 'stock' => 'required|integer',
                 'sku' => 'nullable|string|unique:goods',
-                'image_url' => 'nullable|string',
+                'image_url' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
                 'category_id' => 'required|exists:categories,id'
             ]);
 
@@ -46,12 +47,11 @@ class GoodsController extends Controller
             $goods->price = $request->price;
             $goods->stock = $request->stock;
             $goods->sku = $request->sku;
-            $goods->image_url = $request->image_url;
-            
+
             // save image if not null
-            if($request->hasFile('image_url')){
-                $path = $request->file('image_url')->store('goods', 'public');
-                $goods->image_url = '/storage/' . $path;
+            if ($request->hasFile('image_url')) {
+                $path = $request->file('image_url')->store('goods', 'public'); 
+                $goods->image_url = $path;
             }
             $goods->category_id = $request->category_id;
             $goods->save();
@@ -87,6 +87,14 @@ class GoodsController extends Controller
             $goods->name = $request->name;
             $goods->description = $request->description;
             $goods->price = $request->price;
+            $goods->stock = $request->stock;
+            $goods->sku = $request->sku;
+
+            // save image if not null
+            if ($request->hasFile('image_url')) {
+                $path = $request->file('image_url')->store('goods', 'public'); 
+                $goods->image_url = $path;
+            }
             $goods->category_id = $request->category_id;
             $goods->save();
 

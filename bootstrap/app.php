@@ -3,6 +3,9 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Auth\AuthenticationException;
+use App\Renderers\ApiAuthExceptionRenderer;
+use App\Helpers\ApiResponse;
 // use App\Http\Middleware\EnsureTokenIsValid;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -22,5 +25,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->render(function (AuthenticationException $e, $request) {
+            // for API request
+            if ($request->is('api/*')) {
+                return ApiResponse::unauthorized();
+            }
+
+            // for web request
+            // return redirect()->guest(route('login'));
+        });
     })->create();

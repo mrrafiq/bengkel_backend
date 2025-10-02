@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('stock');
             $table->string('sku')->nullable()->unique();
             $table->foreignId('category_id')->constrained()->nullable();
-            $table->string('image_url')->nullable();
+            $table->text('image_url')->nullable();
             $table->boolean('is_active')->default(true);
             $table->softDeletes();
             $table->timestamps();
