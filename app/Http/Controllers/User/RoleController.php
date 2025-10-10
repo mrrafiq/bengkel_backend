@@ -6,6 +6,7 @@ use App\Helpers\ApiResponse;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
+use App\Models\User;
 
 class RoleController extends Controller
 {
@@ -104,6 +105,21 @@ class RoleController extends Controller
         }
         
         return ApiResponse::success();
+    }
+
+    public function getUser(Request $request)
+    {
+        // request must contain role name
+        $request->validate([
+            'role' => 'required|string'
+        ]);
+
+        // get users with role
+        $data = User::role($request->role)->get();
+        if(!$data) {
+            return ApiResponse::failed('No user found with this role');
+        }
+        return ApiResponse::onlyEntity($data);
     }
 
 }
