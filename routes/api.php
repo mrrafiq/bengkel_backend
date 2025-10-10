@@ -7,6 +7,7 @@ use App\Http\Controllers\User\RoleController;
 use App\Http\Controllers\User\PermissionController;
 use App\Http\Controllers\GoodsAndCategories\CategoryController;
 use App\Http\Controllers\GoodsAndCategories\GoodsController;
+use App\Http\Controllers\ServiceList\ServiceListController;
 
 Route::prefix('auth')->group(function(){
     Route::post('/register', [UserController::class, 'register'])->name('register');
@@ -44,6 +45,9 @@ Route::middleware('auth:sanctum')->group(function(){
 
             // Assign permission to role
             Route::post('/sync-permissions', 'syncPermissions')->middleware('permission:add_permission');
+
+            // Get users from role
+            Route::get('/user-list', 'getUser')->middleware('permission:read_user');
         });
     });
 
@@ -77,6 +81,16 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/add', 'add')->middleware('permission:add_goods');
             Route::put('/edit', 'edit')->middleware('permission:edit_goods');
             Route::delete('/delete', 'delete')->middleware('permission:delete_goods');
+        });
+    });
+
+    Route::controller(ServiceListController::class)->group(function (){
+        Route::prefix('service-list')->group(function (){
+            Route::get('/', 'index')->middleware('permission:read_service_list');
+            Route::get('/read', 'read')->middleware('permission:read_service_list');
+            Route::post('/add', 'add')->middleware('permission:add_service_list');
+            Route::put('/edit', 'edit')->middleware('permission:edit_service_list');
+            Route::delete('/delete', 'delete')->middleware('permission:delete_service_list');
         });
     });
 });
