@@ -8,6 +8,7 @@ use App\Http\Controllers\User\PermissionController;
 use App\Http\Controllers\GoodsAndCategories\CategoryController;
 use App\Http\Controllers\GoodsAndCategories\GoodsController;
 use App\Http\Controllers\ServiceList\ServiceListController;
+use App\Http\Controllers\Customer\VehicleController;
 
 Route::prefix('auth')->group(function(){
     Route::post('/register', [UserController::class, 'register'])->name('register');
@@ -91,6 +92,21 @@ Route::middleware('auth:sanctum')->group(function(){
             Route::post('/add', 'add')->middleware('permission:add_service_list');
             Route::put('/edit', 'edit')->middleware('permission:edit_service_list');
             Route::delete('/delete', 'delete')->middleware('permission:delete_service_list');
+        });
+    });
+
+    // customer API only
+    Route::prefix('customer')->group(function(){
+        
+        // vehicle management
+        Route::controller(VehicleController::class)->group(function (){
+            Route::prefix('vehicle')->group(function (){
+                Route::get('/', 'index');
+                Route::get('/read', 'read');
+                Route::post('/add', 'add');
+                Route::put('/edit', 'edit');
+                Route::delete('/delete', 'delete');
+            });
         });
     });
 });
