@@ -9,6 +9,7 @@ use App\Http\Controllers\GoodsAndCategories\CategoryController;
 use App\Http\Controllers\GoodsAndCategories\GoodsController;
 use App\Http\Controllers\ServiceList\ServiceListController;
 use App\Http\Controllers\Customer\VehicleController;
+use App\Http\Controllers\Customer\BookingServiceController;
 
 Route::prefix('auth')->group(function(){
     Route::post('/register', [UserController::class, 'register'])->name('register');
@@ -106,6 +107,18 @@ Route::middleware('auth:sanctum')->group(function(){
                 Route::post('/add', 'add');
                 Route::put('/edit', 'edit');
                 Route::delete('/delete', 'delete');
+            });
+        });
+
+        // service booking
+        Route::controller(BookingServiceController::class)->group(function (){
+            Route::prefix('service-booking')->group(function (){
+                Route::get('/', 'index');
+                Route::get('/read', 'read');
+                Route::post('/add', 'add');
+                Route::put('/edit', 'edit');
+                Route::put('/cancel-booking', 'cancelBooking');
+                // Route::delete('/delete', 'delete');
             });
         });
     });
